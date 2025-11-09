@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { likes } from "../../src/store/likes";
+import { likes } from "./likes";
 
 describe("likes store", () => {
   beforeEach(() => localStorage.clear());

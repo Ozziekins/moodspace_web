@@ -1,7 +1,6 @@
-export type FeedItem = { id: number; url: string; name: string };
+import type { FeedItem } from './types';
 
 const TAGS = "interior,furniture";
-
 const HEIGHTS = [420, 480, 560, 640, 680];
 
 function pickHeight(id: number) {

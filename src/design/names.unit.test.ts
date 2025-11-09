@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { randomName } from "../../src/design/names";
+import { randomName } from "./names";
 
 describe("name generator", () => {
   it("returns a non-empty lowercase string", () => {

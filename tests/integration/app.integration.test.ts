@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { renderFeed } from "../../src/ui/feed";
-import { likes } from "../../src/store/likes";
-import type { FeedItem } from "../../src/feed/api";
+import { renderFeed } from "../../src/feed";
+import { likes } from "../../src/storage";
+import type { FeedItem } from "../../src/api";
 
 describe("app integration: feed ↔ likes ↔ ui", () => {
   beforeEach(() => localStorage.clear());

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getFeed, buildImageUrl } from "../../src/feed/api";
+import { getFeed, buildImageUrl } from "../../src/api";
 
 describe("feed smoke test", () => {
   it("generates feed items with provided names", () => {

@@ -1,13 +1,7 @@
-export type LikeItem = {
-  id: number;
-  name: string;
-  url: string;
-  createdAt: string;
-};
+import type { LikeItem } from './types';
 
 const STORAGE_KEY = "moodspace_likes";
 
-// load likes ... from localstorage
 function loadLikes(): LikeItem[] {
   const data = localStorage.getItem(STORAGE_KEY);
   if (!data) return [];
@@ -19,7 +13,6 @@ function loadLikes(): LikeItem[] {
   }
 }
 
-// save likes to localstorage
 function saveLikes(likes: LikeItem[]) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(likes));
 }
@@ -29,13 +22,11 @@ export const likes = {
     return loadLikes();
   },
 
-  // if liked
   has(id: number): boolean {
     const all = loadLikes();
     return all.some(item => item.id === id);
   },
 
-  // add liked
   add(item: { id: number; name: string; url: string }): LikeItem {
     const all = loadLikes();
     const existing = all.find(x => x.id === item.id);
@@ -51,7 +42,6 @@ export const likes = {
     return newLike;
   },
 
-  // remove like
   remove(id: number): boolean {
     const all = loadLikes();
     const next = all.filter(x => x.id !== id);

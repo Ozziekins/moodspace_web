@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { renderFeed } from "../../src/ui/feed";
+import { renderFeed } from "../../src/feed";
 
 describe("ui smoke test", () => {
   it("renders empty feed without crashing", () => {

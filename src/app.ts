@@ -1,7 +1,8 @@
 import { generateNames } from "./design/names";
-import { getFeed } from "./feed/api";
-import { likes } from "./store/likes";
-import { renderFeed, renderLikesList, appendToFeed } from "./ui";
+import { getFeed } from "./api";
+import { likes } from "./storage";
+import { renderFeed, appendToFeed } from "./feed/feed";
+import { renderSavedList } from "./saved";
 
 export function mountApp() {
   const feedEl = document.getElementById("feed")!;
@@ -23,7 +24,7 @@ export function mountApp() {
   const initial = makeBatch(INITIAL_ROWS);
 
   const refreshSaved = () => {
-    renderLikesList(savedEl, likes.list(), (id) => {
+    renderSavedList(savedEl, likes.list(), (id: number) => {
       likes.remove(id);
       refreshSaved();
     });
@@ -35,11 +36,11 @@ export function mountApp() {
     refreshSaved();
   };
 
-  renderFeed(feedEl, initial, (id)=>likes.has(id), onToggleLike);
+  renderFeed(feedEl, initial, (id: number)=>likes.has(id), onToggleLike);
   refreshSaved();
 
   loadBtn.addEventListener("click", () => {
     const more = makeBatch(1);
-    appendToFeed(feedEl, more, (id)=>likes.has(id), onToggleLike);
+    appendToFeed(feedEl, more, (id: number)=>likes.has(id), onToggleLike);
   });
 }

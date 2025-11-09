@@ -11,11 +11,11 @@ export default defineConfig({
   preview: { port: 5174 },
   resolve: {
     alias: {
-      "@design":   r("src/modlets/design"),
-      "@store":    r("src/modlets/store"),
-      "@ui":       r("src/modlets/ui"),
-      "@features": r("src/features"),
-      "@feed":     r("src/modlets/feed")
+      "@api":      r("src/api"),
+      "@feed":     r("src/feed"),
+      "@storage":  r("src/storage"),
+      "@saved":    r("src/saved"),
+      "@ui":       r("src/ui")
     }
   },
   test: {
